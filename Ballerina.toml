@@ -1,0 +1,5 @@
+[package]
+org = "senurav1"
+name = "sample_automation"
+version = "1.0.0"
+distribution = "2201.13.1"
