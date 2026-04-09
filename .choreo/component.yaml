@@ -1,0 +1,61 @@
+# +required The configuration file schema version
+schemaVersion: 1.2
+# +optional Incoming connection details for the component
+endpoints: []
+# +optional Outgoing connection details for the component
+dependencies: {}
+
+# +optional Runtime configurations
+configurations:
+  env:
+    - name: jiraToken
+      valueFrom:
+        configForm:
+          displayName: Jira API token
+          required: true
+          type: secret
+
+# +optional Runtime argument schema
+runtimeArguments:
+  - name: employeeName
+    displayName: Employee name
+    type: string
+
+  - name: employeeId
+    displayName: Employee ID
+    type: number
+
+  - name: departmentName
+    displayName: Department
+    type: enum
+    values: ["Engineering", "Sales", "HR", "Finance", "Operations"]
+
+  - name: locatedFloor
+    displayName: Office floor
+    type: enum
+    values: ["1","2","3","4"]
+
+  # Must be the last positional argument
+  - name: requiredAssets
+    displayName: Required assets
+    description: Add each requested item such as laptop, monitor, keyboard, mouse.
+    type: string
+    repeat: true
+
+  - name: sendWelcomeEmail
+    displayName: Send welcome email
+    type: boolean
+    prefix: --send-welcome-email
+
+  - name: priority
+    displayName: Ticket priority
+    type: number
+    prefix: --priority
+    delimiter: "="
+
+  - name: notifyGroup
+    displayName: Notify group
+    type: string
+    repeat: true
+    prefix: --notify
+    delimiter: "="
